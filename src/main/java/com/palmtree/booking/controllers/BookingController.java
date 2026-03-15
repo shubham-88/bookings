@@ -1,23 +1,5 @@
 package com.palmtree.booking.controllers;
 
-import java.io.IOException;
-import java.util.List;
-
-import jakarta.servlet.http.HttpServletResponse;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-
 import com.itextpdf.text.DocumentException;
 import com.palmtree.booking.constants.Constants;
 import com.palmtree.booking.dtos.BookingDto;
@@ -25,8 +7,19 @@ import com.palmtree.booking.exceptions.BookingServiceException;
 import com.palmtree.booking.receipt.BookingReceiptPDF;
 import com.palmtree.booking.services.BookingService;
 import com.palmtree.booking.ws.response.BookingResponseBody;
+import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-@Controller("/pmh")
+import java.io.IOException;
+import java.util.List;
+
+@RestController               // 1. Change this
+@RequestMapping("/bookings")
 public class BookingController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(BookingController.class);
